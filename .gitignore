@@ -1,0 +1,12 @@
+# Development files
+.vscode/
+.idea/
+*.log
+
+# Environment and Secrets
+includes/config.php
+.env
+
+# Uploaded Files (keep the directory but ignore contents)
+uploads/*
+!uploads/.gitkeep

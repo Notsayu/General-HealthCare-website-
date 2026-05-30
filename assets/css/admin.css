@@ -1,0 +1,146 @@
+/* Admin CSS Stylesheet - Administrator Panels & Reports Charts */
+
+/* 1. Custom CSS-only Bar Chart */
+.chart-wrapper-custom {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 24px 10px;
+    background-color: var(--border-light);
+    border-radius: var(--border-radius);
+    margin: 20px 0;
+    height: 320px;
+}
+
+.chart-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding-bottom: 24px; /* Align with label row */
+}
+
+.chart-container-custom {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 100%;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.chart-bar-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 8%;
+    min-width: 40px;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.chart-bar-tooltip {
+    background-color: var(--text-dark);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 4px;
+    position: absolute;
+    top: -24px;
+    opacity: 0;
+    transition: var(--transition);
+    pointer-events: none;
+    transform: translateY(4px);
+}
+
+.chart-bar-column:hover .chart-bar-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chart-bar-element {
+    width: 100%;
+    height: 0; /* Updated dynamically via inline styles */
+    display: flex;
+    align-items: flex-end;
+    transition: height 1s ease-in-out;
+}
+
+.chart-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, var(--primary-color) 0%, #4EA8DE 100%);
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.chart-bar-fill:hover {
+    background: linear-gradient(to top, var(--primary-hover) 0%, #3A86C8 100%);
+    box-shadow: 0 4px 10px rgba(74, 168, 222, 0.4);
+}
+
+.chart-bar-label {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-top: 10px;
+    white-space: nowrap;
+    position: absolute;
+    bottom: -24px;
+}
+
+/* 2. Admin Statistics list displays */
+.report-list-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.report-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background-color: var(--border-light);
+    border-radius: 8px;
+}
+
+.divider-light {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 16px 0;
+}
+
+/* Extra stats adjustments for admin dashboard */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+/* Form actions formatting helper */
+.form-actions-inline {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .chart-wrapper-custom {
+        height: 240px;
+    }
+    .chart-bar-column {
+        min-width: 25px;
+    }
+    .chart-bar-label {
+        font-size: 9px;
+        transform: rotate(-30deg);
+        bottom: -28px;
+    }
+}
